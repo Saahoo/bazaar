@@ -13,6 +13,11 @@ import {
 } from '@/lib/constants/animals-livestock-wizard';
 import { AnimalsLivestockFilterState, EMPTY_ANIMALS_LIVESTOCK_FILTERS } from './FilterSidebar';
 
+// ─── Module-level constants ───────────────────────────────────────────────────
+const ANIMALS_COMMON_FIELD_KEYS = new Set([
+  'breed', 'quantity', 'age', 'healthStatus', 'gender', 'color', 'weight', 'price', 'currency', 'priceType',
+]);
+
 // ─── Props ───────────────────────────────────────────────────────────────────
 interface AnimalsFilterEnhancedProps {
   locale: Locale;
@@ -427,10 +432,6 @@ export const AnimalsFilterEnhanced: React.FC<AnimalsFilterEnhancedProps> = ({
   );
 
   // ─── Subcategory spec fields (exclude common fields already rendered above) ─
-  const ANIMALS_COMMON_FIELD_KEYS = new Set([
-    'breed', 'quantity', 'age', 'healthStatus', 'gender', 'color', 'weight', 'price', 'currency', 'priceType',
-  ]);
-
   const specFields = useMemo(
     () =>
       filters.subcategory

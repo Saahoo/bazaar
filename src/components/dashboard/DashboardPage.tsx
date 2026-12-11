@@ -4,19 +4,20 @@
 import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LayoutGrid, Heart, MessageCircle, User } from 'lucide-react';
+import { LayoutGrid, Heart, MessageCircle, User, BarChart3 } from 'lucide-react';
 import { Locale, isRTL } from '@/lib/i18n/config';
 import { StatsCards } from './StatsCards';
 import { MyAdsTab } from './MyAdsTab';
 import { MyFavoritesTab } from './MyFavoritesTab';
 import { MyMessagesTab } from './MyMessagesTab';
 import { MyProfileTab } from './MyProfileTab';
+import { DashboardCharts } from './DashboardCharts';
 
 interface DashboardPageProps {
   locale: Locale;
 }
 
-type TabType = 'ads' | 'favorites' | 'messages' | 'profile';
+type TabType = 'overview' | 'ads' | 'favorites' | 'messages' | 'profile';
 
 interface TabItem {
   key: TabType;
@@ -27,9 +28,10 @@ interface TabItem {
 export const DashboardPage: React.FC<DashboardPageProps> = ({ locale }) => {
   const t = useTranslations('dashboard');
   const isRtl = isRTL(locale);
-  const [activeTab, setActiveTab] = useState<TabType>('ads');
+  const [activeTab, setActiveTab] = useState<TabType>('overview');
 
   const tabs: TabItem[] = [
+    { key: 'overview', labelKey: 'overview', icon: <BarChart3 className="w-5 h-5" /> },
     { key: 'ads', labelKey: 'myAds', icon: <LayoutGrid className="w-5 h-5" /> },
     { key: 'favorites', labelKey: 'myFavorites', icon: <Heart className="w-5 h-5" /> },
     { key: 'messages', labelKey: 'myMessages', icon: <MessageCircle className="w-5 h-5" /> },
@@ -38,6 +40,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ locale }) => {
 
   const renderTabContent = () => {
     switch (activeTab) {
+      case 'overview':
+        return <DashboardCharts locale={locale} />;
       case 'ads':
         return <MyAdsTab locale={locale} />;
       case 'favorites':

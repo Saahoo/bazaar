@@ -15,6 +15,11 @@ import {
 } from '@/lib/constants/shopping-groceries-wizard';
 import { ShoppingGroceriesFilterState, EMPTY_SHOPPING_GROCERIES_FILTERS } from './FilterSidebar';
 
+// ─── Module-level constants ───────────────────────────────────────────────────
+const SHOPPING_GROCERIES_COMMON_FIELD_KEYS = new Set([
+  'quantity', 'unit', 'condition', 'brand', 'price', 'priceType', 'deliveryAvailable', 'minOrder',
+]);
+
 // ─── Props ───────────────────────────────────────────────────────────────────
 interface ShoppingGroceriesFilterEnhancedProps {
   locale: Locale;
@@ -460,12 +465,7 @@ export const ShoppingGroceriesFilterEnhanced: React.FC<ShoppingGroceriesFilterEn
     [locale],
   );
 
-
   // ─── Subcategory spec fields (exclude common fields already rendered above) ─
-  const SHOPPING_GROCERIES_COMMON_FIELD_KEYS = new Set([
-    'quantity', 'unit', 'condition', 'brand', 'price', 'priceType', 'deliveryAvailable', 'minOrder',
-  ]);
-
   const specFields = useMemo(
     () =>
       filters.subcategory

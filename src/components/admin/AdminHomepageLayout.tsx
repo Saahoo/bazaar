@@ -94,7 +94,7 @@ export const AdminHomepageLayout: React.FC<AdminHomepageLayoutProps> = ({ locale
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [supabase]);
 
   useEffect(() => {
     loadBlocks();

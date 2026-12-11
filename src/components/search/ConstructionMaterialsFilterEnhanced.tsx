@@ -16,6 +16,11 @@ import {
 } from '@/lib/constants/construction-materials-wizard';
 import { ConstructionMaterialsFilterState, EMPTY_CONSTRUCTION_MATERIALS_FILTERS } from './FilterSidebar';
 
+// ─── Module-level constants ───────────────────────────────────────────────────
+const CM_COMMON_FIELD_KEYS = new Set([
+  'quantity', 'unit', 'condition', 'price', 'priceType', 'deliveryAvailable', 'minOrder',
+]);
+
 // ─── Props ───────────────────────────────────────────────────────────────────
 interface ConstructionMaterialsFilterEnhancedProps {
   locale: Locale;
@@ -464,10 +469,6 @@ export const ConstructionMaterialsFilterEnhanced: React.FC<ConstructionMaterials
   );
 
   // ─── Subcategory spec fields (exclude common fields already rendered above) ─
-  const CM_COMMON_FIELD_KEYS = new Set([
-    'quantity', 'unit', 'condition', 'price', 'priceType', 'deliveryAvailable', 'minOrder',
-  ]);
-
   const specFields = useMemo(
     () =>
       filters.subcategory

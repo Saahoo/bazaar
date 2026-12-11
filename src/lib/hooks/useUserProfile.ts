@@ -47,7 +47,7 @@ export function useUserProfile(user: User | null): UserProfileContact {
     };
 
     loadProfile();
-  }, [user?.id, user?.email]);
+  }, [user]);
 
   return profile;
 }

@@ -19,6 +19,11 @@ import {
 } from '@/lib/constants/business-industry-wizard';
 import { BusinessIndustryFilterState, EMPTY_BUSINESS_INDUSTRY_FILTERS } from './FilterSidebar';
 
+// ─── Module-level constants ───────────────────────────────────────────────────
+const BUSINESS_INDUSTRY_COMMON_FIELD_KEYS = new Set([
+  'condition', 'businessType', 'industrySector', 'price', 'priceType', 'deliveryAvailable', 'warranty',
+]);
+
 // ─── Props ───────────────────────────────────────────────────────────────────
 interface BusinessIndustryFilterEnhancedProps {
   locale: Locale;
@@ -451,10 +456,6 @@ export const BusinessIndustryFilterEnhanced: React.FC<BusinessIndustryFilterEnha
   );
 
   // ─── Subcategory spec fields (exclude common fields already rendered above) ─
-  const BUSINESS_INDUSTRY_COMMON_FIELD_KEYS = new Set([
-    'condition', 'businessType', 'industrySector', 'price', 'priceType', 'deliveryAvailable', 'warranty',
-  ]);
-
   const specFields = useMemo(
     () =>
       filters.subcategory

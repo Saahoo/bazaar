@@ -66,7 +66,7 @@ export const AdminCities: React.FC<AdminCitiesProps> = ({ locale }) => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [supabase]);
 
   useEffect(() => {
     loadCities();

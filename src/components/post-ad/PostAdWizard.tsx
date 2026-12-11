@@ -1676,7 +1676,7 @@ export const PostAdWizard: React.FC<PostAdWizardProps> = ({ locale }) => {
     setBiData(prev => ({ ...prev, sellerName: displayName, phone, email }));
     setSgData(prev => ({ ...prev, sellerName: displayName, phone, email }));
     setCmData(prev => ({ ...prev, sellerName: displayName, phone, email }));
-  }, [user, profileContact.displayName, profileContact.phone, profileContact.email, profileContact.loading]);
+  }, [user, profileContact]);
 
   const handleCategorySelect = useCallback(
     (categoryId: number, categorySlug?: string, categoryName?: string) => {

@@ -121,7 +121,7 @@ export const VehicleLocalizedDetails: React.FC<VehicleLocalizedDetailsProps> = (
   );
 
   // Format price with locale-specific currency
-  const formattedPrice = useMemo(() => {
+  const _formattedPrice = useMemo(() => {
     const currency = personalizationConfig.defaultCurrency || 'USD';
     return new Intl.NumberFormat(
       locale === 'en' ? 'en-US' : locale === 'fa' ? 'fa-IR' : 'ps-AF',

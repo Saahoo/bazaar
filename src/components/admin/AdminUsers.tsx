@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import Image from 'next/image';
 import {
   Search,
   RefreshCw,
@@ -299,9 +300,11 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ locale }) => {
                     <td className={`px-4 py-3 ${rtl ? 'text-right' : ''}`}>
                       <div className="flex items-center gap-2">
                         {user.avatar_url ? (
-                          <img
+                          <Image
                             src={user.avatar_url}
                             alt=""
+                            width={32}
+                            height={32}
                             className="w-8 h-8 rounded-full object-cover"
                           />
                         ) : (
@@ -582,7 +585,13 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ locale }) => {
           <div className="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 max-h-[80vh] overflow-y-auto">
             <div className="flex items-center gap-3 mb-4">
               {selectedUser.avatar_url ? (
-                <img src={selectedUser.avatar_url} alt="" className="w-12 h-12 rounded-full object-cover" />
+                <Image
+                  src={selectedUser.avatar_url}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 rounded-full object-cover"
+                />
               ) : (
                 <div className="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-lg text-slate-500 font-medium">
                   {(selectedUser.display_name || '?')[0]?.toUpperCase()}

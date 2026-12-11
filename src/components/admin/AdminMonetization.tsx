@@ -141,7 +141,7 @@ export const AdminMonetization: React.FC<AdminMonetizationProps> = ({ locale }) 
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [supabase]);
 
   useEffect(() => {
     loadConfigs();

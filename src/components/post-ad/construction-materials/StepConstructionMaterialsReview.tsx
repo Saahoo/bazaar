@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Edit2, CheckCircle } from 'lucide-react';
 import { Locale, isRTL } from '@/lib/i18n/config';
@@ -209,10 +210,12 @@ export const StepConstructionMaterialsReview: React.FC<StepConstructionMaterials
                   key={photo.id}
                   className="aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-100 relative"
                 >
-                  <img
+                  <Image
                     src={photo.url}
                     alt={`${t('photo')} ${index + 1}`}
-                    className="w-full h-full object-cover"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                   />
                   {index === 9 && media.photos.length > 10 && (
                     <div className="absolute inset-0 bg-black/60 flex items-center justify-center">

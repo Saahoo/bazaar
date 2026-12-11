@@ -77,7 +77,7 @@ export const AdminListingForms: React.FC<AdminListingFormsProps> = ({ locale }) 
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [supabase]);
 
   useEffect(() => {
     loadCategories();

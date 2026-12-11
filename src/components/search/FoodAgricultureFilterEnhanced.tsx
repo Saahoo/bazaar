@@ -17,6 +17,11 @@ import {
 } from '@/lib/constants/food-agriculture-wizard';
 import { FoodAgricultureFilterState, EMPTY_FOOD_AGRICULTURE_FILTERS } from './FilterSidebar';
 
+// ─── Module-level constants ───────────────────────────────────────────────────
+const FOOD_AGRICULTURE_COMMON_FIELD_KEYS = new Set([
+  'quantity', 'unit', 'grade', 'freshness', 'origin', 'certification', 'price', 'priceType', 'deliveryAvailable', 'minOrder',
+]);
+
 // ─── Props ───────────────────────────────────────────────────────────────────
 interface FoodAgricultureFilterEnhancedProps {
   locale: Locale;
@@ -482,10 +487,6 @@ export const FoodAgricultureFilterEnhanced: React.FC<FoodAgricultureFilterEnhanc
   );
 
   // ─── Subcategory spec fields (exclude common fields already rendered above) ─
-  const FOOD_AGRICULTURE_COMMON_FIELD_KEYS = new Set([
-    'quantity', 'unit', 'grade', 'freshness', 'origin', 'certification', 'price', 'priceType', 'deliveryAvailable', 'minOrder',
-  ]);
-
   const specFields = useMemo(
     () =>
       filters.subcategory

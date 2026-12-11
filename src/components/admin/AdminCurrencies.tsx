@@ -58,7 +58,7 @@ export const AdminCurrencies: React.FC<AdminCurrenciesProps> = ({ locale }) => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [supabase]);
 
   useEffect(() => {
     loadCurrencies();

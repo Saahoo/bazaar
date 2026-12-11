@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Video, RotateCw, Tag, Check, AlertCircle } from 'lucide-react';
 import { isRTL, Locale } from '@/lib/i18n/config';
@@ -116,10 +117,12 @@ export const StepVehicleMedia: React.FC<StepVehicleMediaProps> = ({ locale, data
                   className={`flex flex-col items-center p-2 border rounded-lg transition ${data.vinPhotoIndex === index ? 'border-primary-500 bg-primary-50' : 'border-slate-300 hover:border-slate-400'}`}
                 >
                   <div className="w-16 h-16 bg-slate-200 rounded-md overflow-hidden mb-1">
-                    <img
+                    <Image
                       src={photo.url}
                       alt={`Photo ${index + 1}`}
-                      className="w-full h-full object-cover"
+                      fill
+                      className="object-cover"
+                      sizes="64px"
                     />
                   </div>
                   <span className="text-xs font-medium">
@@ -179,10 +182,12 @@ export const StepVehicleMedia: React.FC<StepVehicleMediaProps> = ({ locale, data
                   <div key={photo.id} className="border border-slate-200 rounded-lg p-4">
                     <div className={`flex items-center gap-3 mb-3 ${rtl ? 'flex-row-reverse' : ''}`}>
                       <div className="w-12 h-12 bg-slate-200 rounded-md overflow-hidden">
-                        <img
+                        <Image
                           src={photo.url}
                           alt={`Photo ${index + 1}`}
-                          className="w-full h-full object-cover"
+                          fill
+                          className="object-cover"
+                          sizes="48px"
                         />
                       </div>
                       <span className="font-medium">Photo {index + 1}</span>

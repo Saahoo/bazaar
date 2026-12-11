@@ -16,6 +16,11 @@ import {
 } from '@/lib/constants/baby-kids-wizard';
 import { BabyKidsFilterState, EMPTY_BABY_KIDS_FILTERS } from './FilterSidebar';
 
+// ─── Module-level constants ───────────────────────────────────────────────────
+const BABY_KIDS_COMMON_FIELD_KEYS = new Set([
+  'condition', 'ageRange', 'gender', 'price', 'priceType', 'deliveryAvailable',
+]);
+
 // ─── Props ───────────────────────────────────────────────────────────────────
 interface BabyKidsFilterEnhancedProps {
   locale: Locale;
@@ -419,10 +424,6 @@ export const BabyKidsFilterEnhanced: React.FC<BabyKidsFilterEnhancedProps> = ({
   );
 
   // ─── Subcategory spec fields (exclude common fields already rendered above) ─
-  const BABY_KIDS_COMMON_FIELD_KEYS = new Set([
-    'condition', 'ageRange', 'gender', 'price', 'priceType', 'deliveryAvailable',
-  ]);
-
   const specFields = useMemo(
     () =>
       filters.subcategory

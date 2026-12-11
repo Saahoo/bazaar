@@ -16,6 +16,11 @@ import {
 } from '@/lib/constants/books-education-wizard';
 import { BooksEducationFilterState, EMPTY_BOOKS_EDUCATION_FILTERS } from './FilterSidebar';
 
+// ─── Module-level constants ───────────────────────────────────────────────────
+const BOOKS_EDUCATION_COMMON_FIELD_KEYS = new Set([
+  'subjectMatter', 'educationLevel', 'language', 'price', 'priceType', 'deliveryAvailable',
+]);
+
 // ─── Props ───────────────────────────────────────────────────────────────────
 interface BooksEducationFilterEnhancedProps {
   locale: Locale;
@@ -418,10 +423,6 @@ export const BooksEducationFilterEnhanced: React.FC<BooksEducationFilterEnhanced
   );
 
   // ─── Subcategory spec fields (exclude common fields already rendered above) ─
-  const BOOKS_EDUCATION_COMMON_FIELD_KEYS = new Set([
-    'subjectMatter', 'educationLevel', 'language', 'price', 'priceType', 'deliveryAvailable',
-  ]);
-
   const specFields = useMemo(
     () =>
       filters.subcategory

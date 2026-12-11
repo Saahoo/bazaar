@@ -224,7 +224,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
       <div className="rounded-2xl border border-slate-200/60 bg-white/80 shadow-lg shadow-slate-900/5 backdrop-blur-xl p-12 text-center">
         <User className="w-12 h-12 text-slate-300 mx-auto mb-4" />
         <h2 className="text-xl font-bold text-slate-900 mb-2">{tAuth('loginTitle')}</h2>
-        <p className="text-slate-500 mb-6 text-sm">You need to be logged in to view your profile.</p>
+        <p className="text-slate-500 mb-6 text-sm">{t('loggedInRequired')}</p>
         <Link
           href={`/${locale}/login`}
           className="inline-block px-6 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl hover:shadow-lg hover:shadow-primary-500/25 transition font-medium"
@@ -283,7 +283,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
                   <ShieldCheck className="w-5 h-5 text-green-500" />
                 )}
               </div>
-              <p className="text-xs text-primary-700 font-medium mt-1">{profileType === 'vendor' ? 'Vendor Profile' : 'Personal Profile'}</p>
+              <p className="text-xs text-primary-700 font-medium mt-1">{profileType === 'vendor' ? t('vendorProfile') : t('personalProfile')}</p>
               {profileType === 'vendor' && companyName && (
                 <p className="text-sm text-slate-700 mt-1">{companyName}</p>
               )}
@@ -309,8 +309,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
               { icon: Package, label: t('activeListings'), value: stats.activeListings, color: 'text-primary-600 bg-primary-50' },
               { icon: Heart, label: t('myFavorites'), value: stats.favorites, color: 'text-red-500 bg-red-50' },
               { icon: MessageSquare, label: t('myMessages'), value: stats.messages, color: 'text-green-600 bg-green-50' },
-              { icon: User, label: 'Friends', value: stats.friends, color: 'text-indigo-600 bg-indigo-50' },
-              { icon: BadgeInfo, label: 'Favorite Users', value: stats.favoriteUsers, color: 'text-amber-600 bg-amber-50' },
+              { icon: User, label: t('friends'), value: stats.friends, color: 'text-indigo-600 bg-indigo-50' },
+              { icon: BadgeInfo, label: t('favoriteUsers'), value: stats.favoriteUsers, color: 'text-amber-600 bg-amber-50' },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col items-center p-4 bg-slate-50/60 rounded-xl backdrop-blur-sm border border-slate-100/60">
                 <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-2 ${stat.color}`}>
@@ -331,20 +331,20 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
         </h2>
 
         <div className="space-y-5">
-          <div>
-            <label className={labelClass}>Profile Type</label>
-            {isEditing ? (
-              <select value={profileType} onChange={(e) => setProfileType(e.target.value as 'personal' | 'vendor')} className={`${inputClass} bg-white`}>
-                <option value="personal">Personal</option>
-                <option value="vendor">Vendor</option>
-              </select>
-            ) : (
-              <div className={`flex items-center gap-3 px-4 py-2.5 bg-slate-50/60 rounded-xl backdrop-blur-sm border border-slate-100/60 ${rtl ? 'flex-row-reverse' : ''}`}>
-                <Building2 className="w-4 h-4 text-slate-400" />
-                <span className="text-slate-700">{profileType === 'vendor' ? 'Vendor Profile' : 'Personal Profile'}</span>
-              </div>
-            )}
-          </div>
+        <div>
+          <label className={labelClass}>{t('profileType')}</label>
+          {isEditing ? (
+            <select value={profileType} onChange={(e) => setProfileType(e.target.value as 'personal' | 'vendor')} className={`${inputClass} bg-white`}>
+              <option value="personal">{t('personalProfile')}</option>
+              <option value="vendor">{t('vendorProfile')}</option>
+            </select>
+          ) : (
+            <div className={`flex items-center gap-3 px-4 py-2.5 bg-slate-50/60 rounded-xl backdrop-blur-sm border border-slate-100/60 ${rtl ? 'flex-row-reverse' : ''}`}>
+              <Building2 className="w-4 h-4 text-slate-400" />
+              <span className="text-slate-700">{profileType === 'vendor' ? t('vendorProfile') : t('personalProfile')}</span>
+            </div>
+          )}
+        </div>
 
           {/* Name */}
           <div>
@@ -395,7 +395,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
           </div>
 
           <div>
-            <label className={labelClass}>District</label>
+            <label className={labelClass}>{t('district')}</label>
             {isEditing ? (
               <input type="text" value={district} onChange={(e) => setDistrict(e.target.value)} className={inputClass} dir={rtl ? 'rtl' : 'ltr'} />
             ) : (
@@ -407,7 +407,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
           </div>
 
           <div>
-            <label className={labelClass}>Address</label>
+            <label className={labelClass}>{t('address')}</label>
             {isEditing ? (
               <input type="text" value={addressLine} onChange={(e) => setAddressLine(e.target.value)} className={inputClass} dir={rtl ? 'rtl' : 'ltr'} />
             ) : (
@@ -420,7 +420,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className={labelClass}>Age</label>
+              <label className={labelClass}>{t('age')}</label>
               {isEditing ? (
                 <input type="number" min="0" value={age} onChange={(e) => setAge(e.target.value)} className={inputClass} dir="ltr" />
               ) : (
@@ -431,13 +431,13 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
               )}
             </div>
             <div>
-              <label className={labelClass}>Sex</label>
+              <label className={labelClass}>{t('sex')}</label>
               {isEditing ? (
                 <select value={sex} onChange={(e) => setSex(e.target.value)} className={`${inputClass} bg-white`}>
-                  <option value="">Select sex</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                  <option value="other">Other</option>
+                  <option value="">{t('selectSex')}</option>
+                  <option value="male">{t('male')}</option>
+                  <option value="female">{t('female')}</option>
+                  <option value="other">{t('other')}</option>
                 </select>
               ) : (
                 <div className={`flex items-center gap-3 px-4 py-2.5 bg-slate-50/60 rounded-xl backdrop-blur-sm border border-slate-100/60 ${rtl ? 'flex-row-reverse' : ''}`}>
@@ -450,7 +450,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
 
           {profileType === 'vendor' && (
             <div>
-              <label className={labelClass}>Company Name</label>
+              <label className={labelClass}>{t('companyName')}</label>
               {isEditing ? (
                 <input type="text" value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={inputClass} dir={rtl ? 'rtl' : 'ltr'} />
               ) : (
@@ -463,7 +463,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
           )}
 
           <div>
-            <label className={labelClass}>Occupation</label>
+            <label className={labelClass}>{t('occupation')}</label>
             {isEditing ? (
               <input type="text" value={occupation} onChange={(e) => setOccupation(e.target.value)} className={inputClass} dir={rtl ? 'rtl' : 'ltr'} />
             ) : (
@@ -475,7 +475,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
           </div>
 
           <div>
-            <label className={labelClass}>Website</label>
+            <label className={labelClass}>{t('website')}</label>
             {isEditing ? (
               <input type="url" value={website} onChange={(e) => setWebsite(e.target.value)} className={inputClass} dir="ltr" />
             ) : (
@@ -487,7 +487,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
           </div>
 
           <div>
-            <label className={labelClass}>Bio</label>
+            <label className={labelClass}>{t('bio')}</label>
             {isEditing ? (
               <textarea value={bio} onChange={(e) => setBio(e.target.value)} className={`${inputClass} min-h-28 resize-y`} dir={rtl ? 'rtl' : 'ltr'} />
             ) : (
