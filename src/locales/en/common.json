@@ -6148,5 +6148,13 @@
       "footerNote1": "By using Bazaar Marketplace, you acknowledge that you have read and understood this Privacy Policy and consent to the collection and use of your information as described herein.",
       "footerNote2": "If you do not agree with this policy, you must discontinue use of the platform immediately."
     }
+  },
+  "adminAccess": {
+    "noProfileTitle": "Profile Not Found",
+    "noProfileDesc": "We couldn't find a profile for your account ({email}). This usually means your signup didn't finish creating one. Please log in again or contact support.",
+    "notAdminTitle": "Admin Access Required",
+    "notAdminDesc": "Your account is registered but doesn't have admin privileges. If you believe this is a mistake, contact the site administrator.",
+    "backHome": "Back to Home",
+    "loginAnother": "Log In With Another Account"
   }
 }
