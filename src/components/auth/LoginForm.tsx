@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { isRTL, Locale } from '@/lib/i18n/config';
 import { createClient } from '@/lib/supabase/client';
+import { getAuthCallbackUrl } from '@/lib/config/site-url';
 
 /* ── Social provider SVG icons ── */
 const GoogleIcon = () => (
@@ -79,7 +80,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ locale }) => {
     const { error: authError } = await supabase.auth.signInWithOAuth({
       provider: provider === 'facebook' ? 'facebook' : provider,
       options: {
-        redirectTo: `${window.location.origin}/${locale}/auth/callback`,
+        redirectTo: getAuthCallbackUrl(locale),
       },
     });
     if (authError) {

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { isRTL, Locale } from '@/lib/i18n/config';
 import { createClient } from '@/lib/supabase/client';
+import { getAuthCallbackUrl } from '@/lib/config/site-url';
 import { LegalReadNotice } from '@/components/common/LegalReadNotice';
 import {
   COUNTRY_CODES,
@@ -366,7 +367,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({ locale }) => {
     const { error: authError } = await supabase.auth.signInWithOAuth({
       provider: provider === 'facebook' ? 'facebook' : provider,
       options: {
-        redirectTo: `${window.location.origin}/${locale}/auth/callback`,
+        redirectTo: getAuthCallbackUrl(locale),
       },
     });
     if (authError) {
@@ -420,7 +421,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({ locale }) => {
           display_name: name,
           phone: fullPhone,
         },
-        emailRedirectTo: `${window.location.origin}/${locale}/auth/callback`,
+        emailRedirectTo: getAuthCallbackUrl(locale),
       },
     });
 

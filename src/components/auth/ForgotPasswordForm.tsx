@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, ArrowLeft, ArrowRight, KeyRound, CheckCircle2, Sparkles } from 'lucide-react';
 import { isRTL, Locale } from '@/lib/i18n/config';
 import { createClient } from '@/lib/supabase/client';
+import { getResetPasswordUrl } from '@/lib/config/site-url';
 
 interface ForgotPasswordFormProps {
   locale: Locale;
@@ -32,7 +33,7 @@ export const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ locale }
     setLoading(true);
 
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/${locale}/reset-password`,
+      redirectTo: getResetPasswordUrl(locale),
     });
 
     setLoading(false);
