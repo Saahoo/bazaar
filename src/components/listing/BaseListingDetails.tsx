@@ -449,7 +449,6 @@ export const BaseListingDetails = <T extends ListingCategory>({
                       src={images[currentImageIndex]}
                       alt={listingData.title}
                       fill
-                      unoptimized
                       className="object-contain"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 800px"
                       priority
@@ -507,7 +506,6 @@ export const BaseListingDetails = <T extends ListingCategory>({
                             src={img}
                             alt={`${listingData.title} - ${idx + 1}`}
                             fill
-                            unoptimized
                             className="object-cover rounded"
                             sizes="80px"
                             onError={() => {

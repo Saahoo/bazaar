@@ -57,7 +57,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ locale, pr
           <div className={`flex items-end gap-4 -mt-12 mb-6 ${rtl ? 'flex-row-reverse' : ''}`}>
             <div className="relative w-24 h-24 rounded-2xl bg-white border-4 border-white shadow-md overflow-hidden flex items-center justify-center bg-slate-100">
               {profile.avatar_url ? (
-                <Image src={profile.avatar_url} alt={profile.display_name} fill unoptimized sizes="96px" className="object-cover" />
+                <Image src={profile.avatar_url} alt={profile.display_name} fill sizes="96px" className="object-cover" />
               ) : (
                 <User className="w-10 h-10 text-slate-400" />
               )}

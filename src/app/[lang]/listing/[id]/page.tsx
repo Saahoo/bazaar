@@ -2,9 +2,11 @@
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { ListingDetails } from '@/components/listing/ListingDetails';
+import { ListingJsonLd } from '@/components/seo/ListingJsonLd';
 import { Locale, LOCALES } from '@/lib/i18n/config';
 import { createClient } from '@/lib/supabase/server';
 import { getMockListing, getMockUser, getListingTitle, getListingDescription } from '@/lib/constants/mock-data';
+import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -91,9 +93,17 @@ export default async function ListingPage({ params }: PageProps) {
       price_history: [],
     };
 
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.bazaaraf.store';
+
     return (
       <>
         <Header locale={locale} />
+        <ListingJsonLd
+          listing={listingData}
+          seller={seller}
+          locale={locale}
+          siteUrl={siteUrl}
+        />
         <main className="flex-1 bg-gradient-to-b from-slate-50 via-white/30 to-slate-50">
           <ListingDetails listing={listingData} seller={seller} locale={locale} />
         </main>
@@ -161,9 +171,17 @@ export default async function ListingPage({ params }: PageProps) {
   // Increment view count (fire and forget)
   supabase.rpc('increment_view_count', { listing_uuid: id }).then(() => {});
 
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.bazaaraf.store';
+
   return (
     <>
       <Header locale={locale} />
+      <ListingJsonLd
+        listing={listingData}
+        seller={seller}
+        locale={locale}
+        siteUrl={siteUrl}
+      />
       <main className="flex-1 bg-gradient-to-b from-slate-50 via-white/30 to-slate-50">
         <ListingDetails listing={listingData} seller={seller} locale={locale} />
       </main>

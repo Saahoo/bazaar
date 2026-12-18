@@ -461,7 +461,7 @@ export const MyAdsTab: React.FC<MyAdsTabProps> = ({ locale }) => {
               {/* Thumbnail placeholder */}
               <Link href={`/${locale}/listing/${listing.id}`} className="relative w-16 h-16 sm:w-20 sm:h-20 bg-slate-100 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
                 {primaryPhoto ? (
-                  <Image src={primaryPhoto} alt={title} fill unoptimized sizes="(max-width: 640px) 64px, 80px" className="object-cover" />
+                  <Image src={primaryPhoto} alt={title} fill sizes="(max-width: 640px) 64px, 80px" className="object-cover" />
                 ) : (
                   <ImageIcon className="w-8 h-8 text-slate-300" />
                 )}

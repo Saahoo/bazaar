@@ -256,7 +256,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ locale }) => {
             <div className="relative">
               <div className="relative w-24 h-24 rounded-2xl bg-white border-4 border-white shadow-md flex items-center justify-center bg-slate-100 overflow-hidden">
                 {avatarUrl ? (
-                  <Image src={avatarUrl} alt="Avatar" fill unoptimized sizes="96px" className="object-cover" />
+                  <Image src={avatarUrl} alt="Avatar" fill sizes="96px" className="object-cover" />
                 ) : (
                   <User className="w-10 h-10 text-slate-400" />
                 )}

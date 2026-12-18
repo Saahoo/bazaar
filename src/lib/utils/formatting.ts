@@ -47,6 +47,22 @@ export const formatCurrency = (
 };
 
 /**
+ * Alias for formatCurrency - used for listing prices
+ */
+export const formatPrice = formatCurrency;
+
+/**
+ * Format number with locale-specific digits
+ */
+export const formatNumberWithLocale = (num: number, locale: Locale): string => {
+  const formatted = num.toLocaleString(getIntlLocale(locale));
+  if (locale === 'ps' || locale === 'fa') {
+    return toEasternArabicDigits(formatted);
+  }
+  return formatted;
+};
+
+/**
  * Format a date with locale-specific formatting
  */
 export const formatDate = (
@@ -83,6 +99,25 @@ export const getDateFormatPattern = (locale: Locale): string => {
     default:
       return 'YYYY-MM-DD';
   }
+};
+
+/**
+ * Convert Western digits to Eastern Arabic digits (used in Dari/Pashto)
+ */
+export const toEasternArabicDigits = (num: string | number): string => {
+  const westernToEastern: Record<string, string> = {
+    '0': '۰',
+    '1': '۱',
+    '2': '۲',
+    '3': '۳',
+    '4': '۴',
+    '5': '۵',
+    '6': '۶',
+    '7': '۷',
+    '8': '۸',
+    '9': '۹',
+  };
+  return String(num).replace(/[0-9]/g, (d) => westernToEastern[d] || d);
 };
 
 /**

@@ -183,7 +183,7 @@ export const StepElectronicsReview: React.FC<StepElectronicsReviewProps> = ({
 							{media.photos.slice(0, 6).map((photo, i) => (
 								<div key={i} className="relative w-14 h-14 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
 									{photo.url ? (
-										<Image src={photo.url} alt="" fill unoptimized sizes="56px" className="object-cover" />
+										<Image src={photo.url} alt="" fill sizes="56px" className="object-cover" />
 									) : (
 										<div className="w-full h-full flex items-center justify-center">
 											<ImageIcon className="w-5 h-5 text-slate-300" />

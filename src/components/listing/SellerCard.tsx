@@ -40,7 +40,7 @@ export const SellerCard: React.FC<SellerCardProps> = ({ seller, locale }) => {
         {/* Avatar */}
         <div className="relative w-14 h-14 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden border border-slate-200">
           {seller.avatar_url ? (
-            <Image src={seller.avatar_url} alt={seller.display_name} fill unoptimized sizes="56px" className="object-cover" />
+            <Image src={seller.avatar_url} alt={seller.display_name} fill sizes="56px" className="object-cover" />
           ) : (
             <User className="w-7 h-7 text-slate-400" />
           )}

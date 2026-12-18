@@ -105,7 +105,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
             <div className={`flex items-start gap-3 ${isRtl ? 'flex-row-reverse' : ''}`}>
               <div className="relative w-10 h-10 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-semibold text-sm flex-shrink-0 overflow-hidden">
                 {conv.other_user_avatar ? (
-                  <Image src={conv.other_user_avatar} alt={conv.other_user_name || 'User'} fill unoptimized sizes="40px" className="object-cover" />
+                  <Image src={conv.other_user_avatar} alt={conv.other_user_name || 'User'} fill sizes="40px" className="object-cover" />
                 ) : (
                   initial
                 )}

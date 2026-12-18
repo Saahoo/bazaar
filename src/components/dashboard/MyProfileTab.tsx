@@ -83,7 +83,7 @@ export const MyProfileTab: React.FC<MyProfileTabProps> = ({ locale }) => {
         <div className="flex flex-col items-center text-center">
           <div className="relative w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center mb-4 overflow-hidden">
             {profile.avatar_url ? (
-              <Image src={profile.avatar_url} alt={profile.display_name || 'User'} fill unoptimized sizes="80px" className="rounded-full object-cover" />
+              <Image src={profile.avatar_url} alt={profile.display_name || 'User'} fill sizes="80px" className="rounded-full object-cover" />
             ) : (
               <User className="w-10 h-10 text-slate-400" />
             )}

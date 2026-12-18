@@ -791,6 +791,20 @@
     "copyright": "Â© 2026 Bazaar. All rights reserved.",
     "followUs": "Follow Us"
   },
+  "pushNotifications": {
+    "title": "Stay Updated",
+    "description": "Get real-time notifications for messages, favorites, and price drops",
+    "enabled": "Notifications enabled",
+    "enable": "Enable notifications",
+    "enabling": "Enabling...",
+    "disable": "Disable",
+    "benefits": "You'll receive:",
+    "benefit1": "Instant message notifications",
+    "benefit2": "Price drop alerts on favorites",
+    "benefit3": "Listing status updates",
+    "dismiss": "Dismiss",
+    "privacy": "We respect your privacy. No spam, ever."
+  },
   "postAd": {
     "stepCategory": "Select Category",
     "stepDetails": "Listing Details",

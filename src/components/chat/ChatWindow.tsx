@@ -159,7 +159,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ locale, conversation, on
         </button>
         <div className="relative w-9 h-9 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-semibold text-sm flex-shrink-0 overflow-hidden">
           {conversation.other_user_avatar ? (
-            <Image src={conversation.other_user_avatar} alt={conversation.other_user_name || 'User'} fill unoptimized sizes="36px" className="object-cover" />
+            <Image src={conversation.other_user_avatar} alt={conversation.other_user_name || 'User'} fill sizes="36px" className="object-cover" />
           ) : (
             (conversation.other_user_name || 'U').charAt(0).toUpperCase()
           )}

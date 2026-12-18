@@ -11,6 +11,7 @@ import { ToastProvider } from '@/components/common/ToastProvider';
 import { PageTransition } from '@/components/common/PageTransition';
 import { TawkToWidget } from '@/components/contact/TawkToWidget';
 import { inter, notoSansArabic } from '@/lib/fonts';
+import { Analytics } from '@/components/analytics/Analytics';
 import '@/styles/globals.css';
 import '@/styles/rtl.css';
 
@@ -43,18 +44,47 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     fa: 'بازار طبقاتی برتر برای خرید و فروش هرچیز مستقیم از مالک',
   };
 
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.bazaaraf.store';
+
   return {
     title: titles[locale] || titles.en,
     description: descriptions[locale] || descriptions.en,
     icons: {
       icon: '/favicon.ico',
+      apple: '/apple-touch-icon.png',
     },
-    metadataBase: new URL('https://bazaar.com'),
+    manifest: '/manifest.json',
+    metadataBase: new URL(siteUrl),
     alternates: {
+      canonical: `${siteUrl}/${locale}`,
       languages: {
-        en: 'https://bazaar.com/en',
-        ps: 'https://bazaar.com/ps',
-        fa: 'https://bazaar.com/fa',
+        en: `${siteUrl}/en`,
+        ps: `${siteUrl}/ps`,
+        fa: `${siteUrl}/fa`,
+      },
+    },
+    openGraph: {
+      type: 'website',
+      locale: locale === 'en' ? 'en_US' : locale === 'ps' ? 'ps_AF' : 'fa_AF',
+      url: `${siteUrl}/${locale}`,
+      siteName: 'Bazaar',
+      title: titles[locale] || titles.en,
+      description: descriptions[locale] || descriptions.en,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: titles[locale] || titles.en,
+      description: descriptions[locale] || descriptions.en,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
       },
     },
   };
@@ -94,6 +124,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                 <Suspense>
                   <TawkToWidget />
                 </Suspense>
+                <Analytics />
               </AuthProvider>
             </ToastProvider>
           </ThemeProvider>

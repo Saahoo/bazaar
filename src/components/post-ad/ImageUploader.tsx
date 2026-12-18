@@ -263,7 +263,6 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                 src={photo.url}
                 alt={`Photo ${index + 1}`}
                 fill
-                unoptimized
                 sizes="(max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
                 className="object-cover"
               />
