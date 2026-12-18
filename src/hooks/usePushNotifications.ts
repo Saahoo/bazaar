@@ -16,12 +16,13 @@ export function usePushNotifications() {
   const [isSupported, setIsSupported] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission>('default');
   const [subscriptionData, setSubscriptionData] = useState<PushSubscriptionData | null>(null);
-  const [browserSubscription, setBrowserSubscription] = useState<PushSubscription | null>(null);
+  const [browserSubscription, setBrowserSubscription] = useState<PushSubscriptionData | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      setIsSupported('serviceWorker' in navigator && 'PushManager' in window);
+      const isSupported = 'serviceWorker' in navigator && 'PushManager' in window;
+      setIsSupported(isSupported);
       setPermission(Notification.permission);
     }
   }, []);
