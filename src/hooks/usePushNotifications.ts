@@ -16,13 +16,12 @@ export function usePushNotifications() {
   const [isSupported, setIsSupported] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission>('default');
   const [subscriptionData, setSubscriptionData] = useState<PushSubscriptionData | null>(null);
-  const [browserSubscription, setBrowserSubscription] = useState<PushSubscriptionData | null>(null);
+  const [browserSubscription, setBrowserSubscription] = useState<PushSubscription | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const isSupported = 'serviceWorker' in navigator && 'PushManager' in window;
-      setIsSupported(isSupported);
+      setIsSupported('serviceWorker' in navigator && 'PushManager' in window);
       setPermission(Notification.permission);
     }
   }, []);
@@ -41,7 +40,7 @@ export function usePushNotifications() {
 
       const browserSub = await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(vapidPublicKey) as any,
+        applicationServerKey: urlBase64ToUint8Array(vapidPublicKey) as unknown as BufferSource,
       });
 
       // Convert browser PushSubscription to our data format
