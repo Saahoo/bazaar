@@ -231,6 +231,7 @@ const nextConfig = {
           priority: 30,
         },
       },
+    };
 
     return config;
   },
