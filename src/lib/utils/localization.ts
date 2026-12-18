@@ -187,7 +187,7 @@ const JALALI_MONTHS_PS: Record<string, string> = {
  */
 export const gregorianToJalali = (date: Date): { year: number; month: number; day: number } => {
   let gy = date.getFullYear();
-  let gm = date.getMonth() + 1;
+  const gm = date.getMonth() + 1;
   const gd = date.getDate();
 
   const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
@@ -201,7 +201,7 @@ export const gregorianToJalali = (date: Date): { year: number; month: number; da
     gy -= 621;
   }
 
-  let gy2 = gm > 2 ? gy + 1 : gy;
+  const gy2 = gm > 2 ? gy + 1 : gy;
   let days = 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
 
   jy += 33 * Math.floor(days / 12053);
@@ -214,8 +214,8 @@ export const gregorianToJalali = (date: Date): { year: number; month: number; da
     days = (days - 1) % 365;
   }
 
-  let jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
-  let jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
+  const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+  const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
 
   return { year: jy, month: jm, day: jd };
 };
