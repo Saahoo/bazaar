@@ -95,8 +95,9 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // Refresh session if expired - required for Server Components
-  await supabase.auth.getSession();
+  // Get user session without forcing refresh - avoids "Invalid Refresh Token" errors
+  // Only call getUser() which doesn't attempt token refresh
+  const { data: { user } } = await supabase.auth.getUser();
 
   // Locale detection from path
   const pathname = request.nextUrl.pathname;
