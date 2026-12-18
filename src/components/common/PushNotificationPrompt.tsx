@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bell, X, Check, Loader2 } from 'lucide-react';
 import { useAuth } from '@/lib/context/AuthContext';
-import { usePushNotifications } from '@/lib/hooks/usePushNotifications';
+import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { cn } from '@/lib/utils/cn';
 
 export function PushNotificationPrompt() {

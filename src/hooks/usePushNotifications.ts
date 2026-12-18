@@ -15,7 +15,8 @@ export function usePushNotifications() {
   const { user } = useAuth();
   const [isSupported, setIsSupported] = useState(false);
   const [permission, setPermission] = useState<NotificationPermission>('default');
-  const [subscription, setSubscription] = useState<PushSubscription | null>(null);
+  const [subscriptionData, setSubscriptionData] = useState<PushSubscriptionData | null>(null);
+  const [browserSubscription, setBrowserSubscription] = useState<PushSubscription | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -37,24 +38,34 @@ export function usePushNotifications() {
         throw new Error('VAPID public key not configured');
       }
 
-      const subscription = await registration.pushManager.subscribe({
+      const browserSub = await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
+        applicationServerKey: urlBase64ToUint8Array(vapidPublicKey) as any,
       });
+
+      // Convert browser PushSubscription to our data format
+      const subData: PushSubscriptionData = {
+        endpoint: browserSub.endpoint,
+        keys: {
+          p256dh: browserSub.toJSON().keys.p256dh,
+          auth: browserSub.toJSON().keys.auth,
+        },
+      };
 
       // Send to backend
       const response = await fetch('/api/push/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ subscription }),
+        body: JSON.stringify({ subscription: subData }),
       });
 
       if (!response.ok) {
         throw new Error('Failed to subscribe on server');
       }
 
-      setSubscription(subscription);
-      return subscription;
+      setBrowserSubscription(browserSub);
+      setSubscriptionData(subData);
+      return subData;
     } catch (error) {
       console.error('Push subscription failed:', error);
       throw error;
@@ -64,23 +75,24 @@ export function usePushNotifications() {
   };
 
   const unsubscribe = async () => {
-    if (!subscription) return;
+    if (!browserSubscription) return;
 
     setLoading(true);
     try {
-      await subscription.unsubscribe();
+      await browserSubscription.unsubscribe();
 
       const response = await fetch('/api/push/subscribe', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ endpoint: subscription.endpoint }),
+        body: JSON.stringify({ endpoint: browserSubscription.endpoint }),
       });
 
       if (!response.ok) {
         throw new Error('Failed to unsubscribe on server');
       }
 
-      setSubscription(null);
+      setBrowserSubscription(null);
+      setSubscriptionData(null);
     } catch (error) {
       console.error('Push unsubscribe failed:', error);
       throw error;
@@ -92,7 +104,7 @@ export function usePushNotifications() {
   return {
     isSupported,
     permission,
-    subscription,
+    subscription: subscriptionData,
     loading,
     subscribe,
     unsubscribe,
@@ -113,9 +125,4 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
     outputArray[i] = rawData.charCodeAt(i);
   }
   return outputArray;
-}
-
-interface PushSubscription {
-  endpoint: string;
-  unsubscribe: () => Promise<boolean>;
 }

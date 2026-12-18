@@ -109,10 +109,10 @@ export const notificationTemplates = {
   newFavorite: (listingTitle: string, locale: string) => ({
     title: locale === 'ps' ? 'نوي لیدلی' : locale === 'fa' ? 'مورد علاقه جدید' : 'New Favorite',
     body: locale === 'ps'
-      ? `ک حد `${listingTitle}` ته لیدلی اضافه کړه.`
+      ? 'ک حد `' + listingTitle + '` ته لیدلی اضافه کړه.'
       : locale === 'fa'
-      ? `کاربر `${listingTitle}` را به علاقه‌مندی‌ها اضافه کرد.`
-      : `Someone added ${listingTitle} to favorites.`,
+      ? 'کاربر `' + listingTitle + '` را به علاقه‌مندی‌ها اضافه کرد.'
+      : 'Someone added ' + listingTitle + ' to favorites.',
     tag: 'favorite',
     data: { type: 'favorite' as const },
   }),
@@ -132,10 +132,10 @@ export const notificationTemplates = {
   listingApproved: (listingTitle: string, locale: string) => ({
     title: locale === 'ps' ? 'اعلان تایید شوه' : locale === 'fa' ? 'آگهی تایید شد' : 'Listing Approved',
     body: locale === 'ps'
-      ? `ستاسو اعلان `${listingTitle}` تایید شو او اوس فعال دی.`
+      ? 'ستاسو اعلان `' + listingTitle + '` تایید شو او اوس فعال دی.'
       : locale === 'fa'
-      ? `آگهی شما `${listingTitle}` تایید شد و اکنون فعال است.`
-      : `Your listing ${listingTitle} has been approved and is now live.`,
+      ? 'آگهی شما `' + listingTitle + '` تایید شد و اکنون فعال است.'
+      : 'Your listing ' + listingTitle + ' has been approved and is now live.',
     tag: 'listing-approved',
     data: { type: 'listing' as const },
   }),
@@ -154,10 +154,10 @@ export const notificationTemplates = {
   listingExpired: (listingTitle: string, locale: string) => ({
     title: locale === 'ps' ? 'اعلان منقضی شوه' : locale === 'fa' ? 'آگهی منقضی شد' : 'Listing Expired',
     body: locale === 'ps'
-      ? `ستاسو اعلان `${listingTitle}` منقضی شوه.`
+      ? 'ستاسو اعلان `' + listingTitle + '` منقضی شوه.'
       : locale === 'fa'
-      ? `آگهی شما `${listingTitle}` منقضی شد.`
-      : `Your listing ${listingTitle} has expired.`,
+      ? 'آگهی شما `' + listingTitle + '` منقضی شد.'
+      : 'Your listing ' + listingTitle + ' has expired.',
     tag: 'listing-expired',
     data: { type: 'listing' as const },
   }),

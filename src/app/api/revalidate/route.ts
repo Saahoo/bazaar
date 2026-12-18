@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
-export async function POST(request: NextRequest) {
+export async function POST(_request: NextRequest) {
   try {
-    const secret = request.nextUrl.searchParams.get('secret');
+    const secret = _request.nextUrl.searchParams.get('secret');
 
     // Verify secret token
     if (secret !== process.env.REVALIDATION_SECRET) {
       return NextResponse.json({ error: 'Invalid secret' }, { status: 401 });
     }
 
-    const body = await request.json();
+    const body = await _request.json();
     const { path, tag, type } = body;
 
     if (type === 'path' && path) {
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   // Simple health check endpoint
   return NextResponse.json({
     status: 'ok',

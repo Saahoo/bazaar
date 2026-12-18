@@ -90,7 +90,7 @@ const nextConfig = {
     ],
     // Enable server actions (if using)
     serverActions: {
-      bodySizeLimit: '2mb',
+      bodySizeLimit: 2 * 1024 * 1024, // 2MB
     },
   },
   async redirects() {

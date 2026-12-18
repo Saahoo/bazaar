@@ -189,50 +189,6 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-function getClientIp(request: NextRequest): string {
-  return (
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    request.headers.get('x-real-ip') ||
-    request.ip ||
-    'unknown'
-  );
-}
-
-function getRateLimitKey(request: NextRequest, type: keyof typeof RATE_LIMITS): string {
-  const ip = getClientIp(request);
-  return `${type}:${ip}`;
-}
-
-function checkRateLimit(key: string, type: keyof typeof RATE_LIMITS): boolean {
-  const limit = RATE_LIMITS[type];
-  const now = Date.now();
-  const record = rateLimitStore.get(key);
-
-  if (!record || now > record.resetTime) {
-    rateLimitStore.set(key, { count: 1, resetTime: now + limit.windowMs });
-    return true;
-  }
-
-  if (record.count >= limit.maxRequests) {
-    return false;
-  }
-
-  record.count++;
-  return true;
-}
-
-function getRateLimitHeaders(key: string, type: keyof typeof RATE_LIMITS): Record<string, string> {
-  const limit = RATE_LIMITS[type];
-  const record = rateLimitStore.get(key);
-  const remaining = record ? Math.max(0, limit.maxRequests - record.count) : limit.maxRequests;
-  const resetTime = record ? Math.ceil((record.resetTime - Date.now()) / 1000) : Math.ceil(limit.windowMs / 1000);
-
-  return {
-    'X-RateLimit-Limit': limit.maxRequests.toString(),
-    'X-RateLimit-Remaining': remaining.toString(),
-    'X-RateLimit-Reset': resetTime.toString(),
-  };
-}
 
 export const config = {
   matcher: [

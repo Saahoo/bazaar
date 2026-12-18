@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { revalidatePath, revalidateTag } from 'next/cache';
+import { revalidatePath } from 'next/cache';
 
 export async function POST(request: NextRequest) {
   try {
@@ -42,9 +42,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-async function handleListingChange(eventType: string, record: any, oldRecord: any) {
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.bazaaraf.store';
-
+async function handleListingChange(_eventType: string, record: any, _oldRecord: any): Promise<void> {
   // Revalidate listing detail page
   if (record?.id) {
     revalidatePath(`/en/listing/${record.id}`);
@@ -74,7 +72,7 @@ async function handleListingChange(eventType: string, record: any, oldRecord: an
   }
 }
 
-async function handleCategoryChange(eventType: string, record: any) {
+async function handleCategoryChange(_eventType: string, record: any): Promise<void> {
   // Revalidate category-related pages
   revalidatePath('/en');
   revalidatePath('/ps');
@@ -87,7 +85,7 @@ async function handleCategoryChange(eventType: string, record: any) {
   revalidatePath('/fa/post-ad');
 }
 
-async function handleProfileChange(eventType: string, record: any) {
+async function handleProfileChange(_eventType: string, record: any): Promise<void> {
   if (record?.id) {
     revalidatePath(`/en/profile/${record.id}`);
     revalidatePath(`/ps/profile/${record.id}`);
@@ -102,7 +100,7 @@ async function handleProfileChange(eventType: string, record: any) {
   }
 }
 
-async function handleCityChange(eventType: string, record: any) {
+async function handleCityChange(_eventType: string, record: any): Promise<void> {
   // Revalidate search and post-ad pages
   revalidatePath('/en/search');
   revalidatePath('/ps/search');

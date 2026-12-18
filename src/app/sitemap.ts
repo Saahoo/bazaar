@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.bazaaraf.store';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const staticPages = [
     '',
@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .limit(10000);
 
     if (listings) {
-      listingPages = listings.flatMap((listing) => [
+      listingPages = listings.flatMap((listing: { id: string; updated_at: string }) => [
         {
           url: `${siteUrl}/en/listing/${listing.id}`,
           lastModified: new Date(listing.updated_at),
@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .select('id, slug, created_at');
 
     if (categories) {
-      categoryPages = categories.flatMap((category) => [
+      categoryPages = categories.flatMap((category: { id: string; created_at: string }) => [
         {
           url: `${siteUrl}/en/search?category=${category.id}`,
           lastModified: new Date(category.created_at),
