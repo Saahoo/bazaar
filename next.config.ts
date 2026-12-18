@@ -230,7 +230,7 @@ const nextConfig = {
           chunks: 'all',
           priority: 30,
         },
-      };
+      },
 
     return config;
   },
